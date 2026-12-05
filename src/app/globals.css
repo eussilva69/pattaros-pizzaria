@@ -1,0 +1,707 @@
+@import "tailwindcss";
+@import "./rough.css";
+
+/* ------------------------------------------------------------------
+   Tokens — vermelho e creme da logo, pêssego das nuvens do hero,
+   preto das mesas e amarelo das lâmpadas do varal.
+------------------------------------------------------------------- */
+@theme {
+  --color-red: #cb2d14;
+  --color-red-deep: #a1230f;
+  --color-cream: #fff6ed;
+  --color-paper: #fffbf5;
+  --color-peach: #ffe8d2;
+  --color-peach-deep: #f8d0b2;
+  --color-sand: #ebe7de;
+  --color-ink: #1c1310;
+  --color-bulb: #ffc061;
+
+  --font-sans: var(--font-kanit), system-ui, sans-serif;
+
+  --container-site: 76rem;
+  --container-header: 81.25rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --sq: 30px;
+  color-scheme: light;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --sq: 60px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--color-red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-red :focus-visible,
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .wrap-wide {
+    width: 100%;
+    max-width: var(--container-header);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .wrap,
+    .wrap-wide {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Tipografia ---------------------------------------------------- */
+  .title {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .t-hero {
+    font-size: clamp(2.5rem, 5.6vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .t-section {
+    font-size: clamp(2.1rem, 4.4vw, 4rem);
+    line-height: 1.05;
+  }
+
+  .t-card {
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    max-width: 42ch;
+    text-wrap: pretty;
+  }
+
+  /* Letras soltas para a revelação dos títulos */
+  .word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .ch {
+    display: inline-block;
+  }
+
+  /* Botões em pílula ---------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.75rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+  }
+
+  .btn-red {
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .btn-red:hover {
+    background: var(--color-red-deep);
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: 0 0 0 1px rgb(28 19 16 / 0.08);
+  }
+
+  .btn-white:hover {
+    background: var(--color-sand);
+  }
+
+  .btn-ink {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-ink:hover {
+    background: var(--color-red);
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .link-arrow svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    transition: transform 200ms ease;
+  }
+
+  .link-arrow:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Fundos -------------------------------------------------------- */
+  .clouds {
+    background: var(--color-cream) url("/textures/nuvens.webp") center / cover no-repeat;
+  }
+
+  .red-grain {
+    background-color: var(--color-red);
+    background-image: url("/textures/grao.webp");
+    background-size: 128px;
+    color: #fff;
+  }
+
+  /* Papel xadrez de balcão: duas fileiras, do creme para o vermelho.
+     Os quadrados creme ficam por cima; nos vermelhos aparece o vermelho com o
+     mesmo grão das seções vermelhas, para não ficarem mais claros que elas. */
+  .checker {
+    height: calc(var(--sq) * 2);
+    background:
+      repeating-conic-gradient(transparent 0 25%, var(--color-cream) 0 50%) calc(var(--sq) * -1) 0 /
+        calc(var(--sq) * 2) calc(var(--sq) * 2),
+      url("/textures/grao.webp") 0 0 / 128px,
+      var(--color-red);
+  }
+
+  /* Header: transparente no topo, pílula creme depois de rolar ---- */
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    padding-top: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .site-header {
+      padding-top: 1.25rem;
+    }
+  }
+
+  .header-bar {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  }
+
+  .header-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--color-paper);
+    box-shadow:
+      0 0 0 1px rgb(28 19 16 / 0.07),
+      0 2.3px 6px -3px rgb(0 0 0 / 0.14),
+      0 10px 26px -4.5px rgb(0 0 0 / 0.08);
+    opacity: 0;
+    transform: scale(0.985);
+    transition:
+      opacity 300ms ease,
+      transform 300ms var(--ease-out-soft);
+  }
+
+  html[data-scrolled] .header-bar::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Menu (Popover API): Esc e toque fora já fecham sozinhos */
+  .menu-panel {
+    position: fixed;
+    inset: auto;
+    top: 5.25rem;
+    right: max(1.25rem, calc((100vw - var(--container-header)) / 2 + 1.25rem));
+    width: min(24rem, calc(100vw - 2.5rem));
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    border-radius: 1.75rem;
+    background: var(--color-ink);
+    color: #fff;
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: top right;
+    transition:
+      opacity 220ms ease,
+      transform 220ms var(--ease-out-soft),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .menu-panel:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .menu-panel:popover-open {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+    }
+  }
+
+  .menu-panel::backdrop {
+    background: rgb(28 19 16 / 0.25);
+  }
+
+  @media (min-width: 48rem) {
+    .menu-panel {
+      top: 6.25rem;
+    }
+  }
+
+  /* Letreiro que corre de lado ------------------------------------ */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-time, 34s) linear infinite;
+  }
+
+  .spin {
+    animation: spin 18s linear infinite;
+  }
+
+  /* Cartão do hero que troca de foto sozinho ---------------------- */
+  .slides {
+    display: grid;
+  }
+
+  .slides > * {
+    grid-area: 1 / 1;
+  }
+
+  .slides > * + * {
+    opacity: 0;
+  }
+
+  /* Varal de lâmpadas: brilho e vidro animam só opacidade --------- */
+  .lights {
+    position: absolute;
+    inset-inline: 0;
+    top: 80px;
+    z-index: 2;
+    height: 52px;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48rem) {
+    .lights {
+      top: 96px;
+      height: 80px;
+    }
+  }
+
+  .bulb {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .bulb::before {
+    content: "";
+    position: absolute;
+    left: -3.5px;
+    top: -1px;
+    width: 7px;
+    height: 9px;
+    border-radius: 2px;
+    background: #2b211c;
+  }
+
+  .bulb > span {
+    position: absolute;
+    left: -7px;
+    top: 7px;
+    width: 14px;
+    height: 19px;
+    border-radius: 50% 50% 46% 46% / 56% 56% 44% 44%;
+    background: #8a7b69;
+  }
+
+  /* Vidro aceso + brilho numa camada só: uma animação por lâmpada. */
+  .bulb > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 42% 36%, #fff4d6 0 22%, var(--color-bulb) 62%);
+    box-shadow:
+      0 0 14px 5px rgb(255 196 97 / 0.5),
+      0 0 38px 16px rgb(255 196 97 / 0.2);
+    opacity: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .bulb {
+      scale: 0.8;
+    }
+
+    .bulb-alt {
+      display: none;
+    }
+  }
+
+  /* Números que rolam como um contador --------------------------- */
+  .odo {
+    display: inline-flex;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .odo-win {
+    display: inline-block;
+    height: 1.1em;
+    overflow: hidden;
+  }
+
+  .odo-col {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(var(--d) * -10%));
+  }
+
+  .odo-col > span {
+    height: 1.1em;
+    line-height: 1.1;
+  }
+
+  /* Palavras cursivas da logo usadas como máscara (a cor vem do CSS) */
+  .script-word {
+    display: block;
+    background: currentColor;
+    mask: var(--src) center / contain no-repeat;
+  }
+
+  /* Status aberto/fechado ----------------------------------------- */
+  .status-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+    background: #8c8077;
+    flex: none;
+  }
+
+  .status-dot[data-open="true"] {
+    background: #2f9e44;
+    box-shadow: 0 0 0 4px rgb(47 158 68 / 0.18);
+  }
+
+  /* Carrossel "Quem passou por aqui": rolagem nativa com snap ----- */
+  .slider {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slider > * {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+
+  /* Faixas de foto da seção "A massa" crescem no hover */
+  .strip img {
+    transition: transform 700ms var(--ease-out-soft);
+  }
+
+  .step:hover .strip img {
+    transform: scale(1.06);
+  }
+
+  /* ----------------------------------------------------------------
+     Movimento. Tudo aqui só roda para quem não pediu menos movimento.
+  ----------------------------------------------------------------- */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Entrada da página: header desce, o resto sobe. Começa em 0.001
+       (não 0) para o navegador contar o elemento como pintado. */
+    .load-drop {
+      animation: drop-in 900ms var(--ease-out-soft) both;
+    }
+
+    .load-rise {
+      animation: rise 1s var(--ease-out-soft) both;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .words-load .word {
+      animation: letter-in 900ms var(--ease-out-soft) both;
+      animation-delay: calc(0.45s + var(--w) * 70ms);
+    }
+
+    .bulb > span::after {
+      animation: bulb-on 900ms ease-out both;
+      animation-delay: calc(var(--i) * 70ms + 0.7s);
+    }
+
+    /* A foto cruza suave; a legenda troca de uma vez no meio do
+       cruzamento, para o texto nunca ficar meio transparente. */
+    .slides > *,
+    .slides > * + * {
+      opacity: 1;
+    }
+
+    .slides > * > :first-child {
+      animation: slide-fade 13.5s ease-in-out infinite;
+      animation-delay: var(--slide-delay, 0s);
+    }
+
+    /* As legendas correm na mesma linha do tempo, sem atraso: a que sai e a
+       que entra usam o mesmo número de quadro-chave e trocam no mesmo instante.
+       Propriedades separadas de propósito: o minificador do build transforma o
+       atalho `animation` sem nome em `animation: none`. */
+    .slides > * > figcaption {
+      animation-duration: 13.5s;
+      animation-timing-function: step-end;
+      animation-iteration-count: infinite;
+    }
+
+    .slides > :nth-child(1) > figcaption {
+      animation-name: caption-1;
+    }
+
+    .slides > :nth-child(2) > figcaption {
+      animation-name: caption-2;
+    }
+
+    .slides > :nth-child(3) > figcaption {
+      animation-name: caption-3;
+    }
+
+    .slides > :nth-child(2) {
+      --slide-delay: -9s;
+    }
+
+    .slides > :nth-child(3) {
+      --slide-delay: -4.5s;
+    }
+
+    /* Estado inicial das revelações por rolagem (o script em
+       layout.tsx anima com a Web Animations API, sem mexer no DOM). */
+    html.js [data-reveal="up"] {
+      opacity: 0.001;
+      transform: translateY(60px);
+    }
+
+    html.js [data-reveal="letters"] .ch {
+      opacity: 0.001;
+      filter: blur(10px);
+      transform: translateY(0.3em);
+    }
+
+    html.js .odo-col {
+      transform: none;
+    }
+
+    /* O selo gira conforme a seção passa pela tela */
+    @supports (animation-timeline: view()) {
+      .scroll-spin {
+        animation: spin linear both;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .marquee,
+    .spin {
+      animation: none;
+    }
+
+    .bulb > span::after {
+      opacity: 1;
+    }
+
+    .btn,
+    .link-arrow svg,
+    .strip img,
+    .header-bar::before,
+    .menu-panel {
+      transition: none;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drop-in {
+  from {
+    transform: translateY(-150%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.001;
+    transform: translateY(var(--rise, 90px));
+  }
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0.001;
+    transform: translateY(0.45em);
+  }
+}
+
+@keyframes bulb-on {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.25;
+  }
+  62%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 13.5s por volta, 4.5s por foto. A troca é um cruzamento de 0.5s. */
+@keyframes slide-fade {
+  0%,
+  29.6% {
+    opacity: 1;
+  }
+  33.3%,
+  96.3% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Legendas do cartão (3 fotos). Trocam no meio de cada cruzamento das fotos:
+   4.25s, 8.75s e 13.25s da volta de 13.5s. Com step-end, cada valor vale até
+   o próximo quadro-chave. */
+@keyframes caption-1 {
+  0% {
+    opacity: 1;
+  }
+  31.4815% {
+    opacity: 0;
+  }
+  98.1481%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes caption-2 {
+  0% {
+    opacity: 0;
+  }
+  31.4815% {
+    opacity: 1;
+  }
+  64.8148%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes caption-3 {
+  0% {
+    opacity: 0;
+  }
+  64.8148% {
+    opacity: 1;
+  }
+  98.1481%,
+  100% {
+    opacity: 0;
+  }
+}
