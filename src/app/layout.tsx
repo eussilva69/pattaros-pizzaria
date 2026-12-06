@@ -44,7 +44,7 @@ const jsonLd = {
   description: site.description,
   servesCuisine: "Pizza",
   telephone: site.phoneE164,
-  ...(siteUrl ? { url: siteUrl } : {}),
+  ...(siteUrl ? { url: siteUrl, hasMenu: new URL("/#cardapio", siteUrl).href } : {}),
   sameAs: [site.instagram.url],
   hasMap: site.maps.url,
   address: {

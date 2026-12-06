@@ -1,29 +1,33 @@
 import Image from "next/image";
 
 import { gallery, site } from "@/content/site";
+import { tornTopClip } from "@/lib/jagged";
 import { InstagramIcon } from "./icons";
 import { SplitText } from "./motion";
 import { PaperNote } from "./paper-note";
-import { TornEdge } from "./torn-edge";
 
 const PHOTO_TILTS = [-2, 1.5, -1.5, 2];
 
 export function Gallery() {
   return (
-    <section id="quem-passou" className="on-dark relative isolate bg-ink pt-20 pb-28 text-white md:pt-28 md:pb-36">
-      <TornEdge color="ink" seed={11} side="top" />
-
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <section id="quem-passou" className="on-dark relative isolate pt-20 pb-28 text-white md:pt-28 md:pb-36">
+      {/* Estende o próprio fundo (foto + overlay) para cima e recorta o topo como papel rasgado,
+          deixando a área acima do corte transparente e eliminando qualquer emenda sólida. */}
+      <div
+        aria-hidden="true"
+        style={{ clipPath: tornTopClip(11) }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 -top-5 -z-10 overflow-hidden bg-ink md:-top-6"
+      >
         <Image
           src={gallery.background}
           alt=""
           fill
           placeholder="blur"
           sizes="100vw"
-          quality={60}
-          className="object-cover opacity-20"
+          quality={70}
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/70 to-ink/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/60 to-ink/80" />
       </div>
 
       <div className="wrap text-center">
@@ -36,14 +40,14 @@ export function Gallery() {
       </div>
 
       <div className="wrap mt-12 md:mt-16">
-        <div className="slider gap-4 md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
           {gallery.photos.map((photo, i) => (
             <figure
               key={photo.alt}
               data-reveal="up"
               data-delay={i * 100}
               style={{ rotate: `${PHOTO_TILTS[i % PHOTO_TILTS.length]}deg` }}
-              className="rough-a flex flex-col bg-paper p-3 text-ink"
+              className="rough-a overflow-hidden bg-paper p-3 text-ink"
             >
               <div className="relative aspect-[3/4] overflow-hidden rounded-lg">
                 <Image
@@ -51,11 +55,10 @@ export function Gallery() {
                   alt={photo.alt}
                   fill
                   placeholder="blur"
-                  sizes="(min-width: 1024px) 260px, (min-width: 768px) 44vw, 88vw"
+                  sizes="(min-width: 1024px) 260px, 44vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-3 px-1 pb-1 text-center text-sm font-medium">{photo.caption}</figcaption>
             </figure>
           ))}
         </div>

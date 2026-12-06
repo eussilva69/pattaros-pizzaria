@@ -12,19 +12,34 @@ function mulberry32(seed: number) {
   };
 }
 
+function tornPolygon(seed: number, width: number, height: number, step: number, unit: "%" | "px"): string {
+  const rand = mulberry32(seed);
+  const steps = Math.max(1, Math.round(width / step));
+  const points: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const xPct = +((i / steps) * 100).toFixed(3);
+    const y = 4 + rand() * (height - 10) + (rand() < 0.12 ? -3 : 0);
+    const yCoord = unit === "%" ? `${+((y / height) * 100).toFixed(2)}%` : `${+y.toFixed(1)}px`;
+    points.push(`${xPct}% ${yCoord}`);
+  }
+  return `polygon(0% 100%, ${points.join(", ")}, 100% 100%)`;
+}
+
 /**
  * `clip-path: polygon(...)` de uma faixa com o topo rasgado, em porcentagem da faixa.
  * Recortar (em vez de desenhar um SVG com uma cor) deixa a faixa usar o mesmo fundo
  * da seção, com textura e tudo. O formato é calculado numa grade de 1440 x 28.
  */
 export function tornClip(seed: number, width = 1440, height = 28, step = 14): string {
-  const rand = mulberry32(seed);
-  const points: string[] = [];
-  for (let x = 0; x <= width; x += step) {
-    const y = 4 + rand() * (height - 10) + (rand() < 0.12 ? -3 : 0);
-    points.push(`${+((x / width) * 100).toFixed(3)}% ${+((y / height) * 100).toFixed(2)}%`);
-  }
-  return `polygon(0% 100%, ${points.join(", ")}, 100% 100%)`;
+  return tornPolygon(seed, width, height, step, "%");
+}
+
+/**
+ * `clip-path: polygon(...)` com o recorte rasgado em `px` no topo de um fundo inteiro
+ * (ex.: foto com overlay), mantendo a área acima do rasgo transparente sem emenda.
+ */
+export function tornTopClip(seed: number, width = 1440, height = 24, step = 14): string {
+  return tornPolygon(seed, width, height, step, "px");
 }
 
 /** `clip-path: polygon(...)` com topo e base rasgados (usado só por paper-note.tsx, que saiu da página). */

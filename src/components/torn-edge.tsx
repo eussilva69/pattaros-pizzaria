@@ -22,7 +22,7 @@ export function TornEdge({ color, seed, side = "top" }: Props) {
       aria-hidden="true"
       style={{ clipPath: tornClip(seed) }}
       className={`pointer-events-none absolute inset-x-0 z-10 h-4 md:h-6 ${BACKGROUND[color]} ${
-        side === "top" ? "-top-4 md:-top-6" : "-bottom-4 rotate-180 md:-bottom-6"
+        side === "top" ? "-top-[15px] md:-top-[23px]" : "-bottom-[15px] rotate-180 md:-bottom-[23px]"
       }`}
     />
   );

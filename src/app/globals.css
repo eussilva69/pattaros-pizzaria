@@ -456,24 +456,6 @@ body {
     box-shadow: 0 0 0 4px rgb(47 158 68 / 0.18);
   }
 
-  /* Carrossel "Quem passou por aqui": rolagem nativa com snap ----- */
-  .slider {
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .slider::-webkit-scrollbar {
-    display: none;
-  }
-
-  .slider > * {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-  }
-
   /* Faixas de foto da seção "A massa" crescem no hover */
   .strip img {
     transition: transform 700ms var(--ease-out-soft);

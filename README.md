@@ -19,7 +19,7 @@ O `npm run dev` acrescenta um bloco do Next ao `AGENTS.md`. Se não quiser esse 
 
 | O quê | Onde |
 |---|---|
-| Todo o texto das seções: hero e fotos do cartão, números da seção "A casa", sabores e a mensagem de WhatsApp de cada um, passos da massa, legendas do carrossel, "Vem provar" e a chamada final | `src/content/site.ts`, um objeto por seção |
+| Todo o texto das seções: hero e fotos do cartão, números da seção "A casa", sabores e a mensagem de WhatsApp de cada um, passos da massa, fotos de "Quem passou por aqui", "Vem provar" e a chamada final | `src/content/site.ts`, um objeto por seção |
 | Preço de um sabor | campo `price` do sabor em `src/content/site.ts`; quando preenchido, aparece no lugar de "Fatia ou inteira" |
 | Número e mensagem padrão do WhatsApp | `src/lib/whatsapp.ts` |
 | Fotos | `src/assets/photos/`; troque o arquivo mantendo o nome ou ajuste o import em `site.ts` |
@@ -29,7 +29,7 @@ O `npm run dev` acrescenta um bloco do Next ao `AGENTS.md`. Se não quiser esse 
 | Cores e fontes | `@theme` em `src/app/globals.css` e fontes em `src/app/layout.tsx` |
 | Título e descrição para o Google | `src/app/layout.tsx` e `site.description` em `site.ts` |
 | Animações de entrada, letreiro, lâmpadas, troca de fotos do cartão | bloco "Movimento" no fim de `src/app/globals.css`; as legendas do cartão têm um `@keyframes` por foto (`caption-1` a `caption-3`), então ao mudar o número de fotos do hero ajuste também esses quadros-chave |
-| Revelação ao rolar, contador dos números, menu, setas do carrossel | `src/lib/motion-script.ts` (script pequeno, sem dependências) |
+| Revelação ao rolar, contador dos números, menu | `src/lib/motion-script.ts` (script pequeno, sem dependências) |
 | Bordas rasgadas entre seções | `src/components/torn-edge.tsx`; a borda usa a mesma classe de fundo da seção (no vermelho, `red-grain`, com o grão), então as duas têm sempre a mesma cor |
 | Bordas de papel rasgado dos cards | `src/app/rough.css`, gerado por `node scripts/gen-rough.mjs`; para mudar o rasgo, altere semente ou amplitude no script e rode de novo |
 

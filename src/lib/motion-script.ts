@@ -7,7 +7,7 @@
 /** No <head>: marca que há JS, para o CSS esconder o que vai ser revelado. */
 export const HEAD_SCRIPT = `document.documentElement.classList.add("js")`;
 
-/** No fim do <body>: header, carrossel, menu e revelações. */
+/** No fim do <body>: header, menu e revelações. */
 export const BODY_SCRIPT = `(function () {
   var d = document, h = d.documentElement, w = window;
   var reduce = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,17 +25,6 @@ export const BODY_SCRIPT = `(function () {
   d.addEventListener("click", function (e) {
     var t = e.target;
     if (!(t instanceof Element)) return;
-
-    var arrow = t.closest("[data-slide]");
-    if (arrow) {
-      var track = d.getElementById(arrow.getAttribute("aria-controls") || "");
-      if (!track) return;
-      var max = track.scrollWidth - track.clientWidth;
-      var next = track.scrollLeft + (arrow.getAttribute("data-slide") === "next" ? 1 : -1) * track.clientWidth;
-      if (next > max + 4) next = 0; else if (next < -4) next = max;
-      track.scrollTo({ left: next, behavior: reduce ? "auto" : "smooth" });
-      return;
-    }
 
     var link = t.closest("[popover] a");
     if (link) {

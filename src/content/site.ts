@@ -10,6 +10,7 @@ import mona from "@/assets/photos/mona.jpg";
 import mordida from "@/assets/photos/mordida.jpg";
 import prato from "@/assets/photos/prato.jpg";
 import vitrine from "@/assets/photos/vitrine.jpg";
+import { brl } from "@/lib/money";
 
 // Tudo o que é texto ou dado da casa mora aqui. Os componentes só leem.
 
@@ -36,6 +37,7 @@ export const site = {
 export const nav = [
   { href: "#a-casa", label: "A casa" },
   { href: "#vitrine", label: "Na vitrine" },
+  { href: "#cardapio", label: "Cardápio" },
   { href: "#massa", label: "A massa" },
   { href: "#quem-passou", label: "Quem passou" },
   { href: "#visite", label: "Como chegar" },
@@ -47,13 +49,13 @@ export const hero = {
   title: "Do forno pra sua melhor fatia",
   lead: "Massa de longa fermentação, vendida inteira ou por fatia. De quarta a domingo.",
   primary: "Pedir no WhatsApp",
-  secondary: { href: "#vitrine", label: "Ver a vitrine" },
+  secondary: { href: "#cardapio", label: "Ver o cardápio" },
   // Cartão que troca sozinho no canto do hero. `position` enquadra a foto.
   slides: [
     {
       src: fatia,
-      alt: "Fatia de margherita com manjericão e queijo cremoso sobre papel xadrez",
-      name: "Margherita",
+      alt: "Fatia de marguerita com manjericão e queijo cremoso sobre papel xadrez",
+      name: "Marguerita",
       tag: "na fatia",
       position: "50% 38%",
     },
@@ -92,20 +94,131 @@ export const about = {
   ],
 };
 
-// Preencha `price` (ex.: "R$ 14 a fatia") quando quiser mostrar preço no card.
+// Cardápio da casa. Preço em reais, como número (15 vira "R$ 15,00" na página).
+// Item sem `price` aparece sem valor (é o caso do pudim, que o cardápio não informa).
+export type MenuItem = { name: string; description?: string; price?: number; priceNote?: string };
+export type MenuGroup = { id: string; title: string; items: MenuItem[]; extra?: MenuItem };
+
+const slices: MenuGroup = {
+  id: "slices",
+  title: "Slices",
+  items: [
+    { name: "Castelões", price: 15, description: "Muçarela, molho de tomate e calabresa especial." },
+    { name: "Muçarela", price: 15, description: "Molho de tomate e muçarela." },
+    { name: "Marguerita", price: 15, description: "Molho de tomate, muçarela, parmesão, manjericão e azeite." },
+    { name: "Pepperoni", price: 16, description: "Molho de tomate, muçarela e pepperoni." },
+    { name: "Milho com Bacon", price: 16, description: "Creme de limão, alho, muçarela, milho e bacon." },
+  ],
+  extra: {
+    name: "Adicionais",
+    price: 6,
+    priceNote: "cada",
+    description: "Parmesão, molho de parmesão, mel apimentado, molho de tomate, stracciatella e molho pesto.",
+  },
+};
+
+const combos: MenuGroup = {
+  id: "combos",
+  title: "Combos",
+  items: [
+    { name: "Solo", price: 22, description: "1 slice + refrigerante em lata ou água." },
+    { name: "Duo", price: 33, description: "2 slices + refrigerante em lata ou água." },
+    { name: "Duo & Beer", price: 38, description: "2 slices + cerveja long neck." },
+  ],
+};
+
+const savory: MenuGroup = {
+  id: "salgadas",
+  title: "Pizzas salgadas",
+  items: [
+    { name: "4 Formaggi", price: 90, description: "Molho de tomate, muçarela, parmesão, provolone e gorgonzola." },
+    { name: "Abobrinha", price: 90, description: "Molho de tomate, muçarela, abobrinha e parmesão." },
+    {
+      name: "Atum",
+      price: 90,
+      description: "Molho de tomate, muçarela, Catupiry Original, atum e finalizada com picles de cebola roxa.",
+    },
+    { name: "Bella Poró", price: 85, description: "Molho de tomate, muçarela, alho-poró, Catupiry Original e bacon." },
+    {
+      name: "Di Calabria",
+      price: 75,
+      description: "Molho de tomate, calabresa especial, finalizada com picles de cebola roxa ou picles de vegetais.",
+    },
+    { name: "Di Viele", price: 85, description: "Molho de tomate, muçarela, Catupiry, tomate e parmesão." },
+    { name: "Frango", price: 85, description: "Molho de tomate, frango e Catupiry Original." },
+    { name: "Mozzarela", price: 75, description: "Molho de tomate, muçarela e molho artesanal." },
+    { name: "Napolitana", price: 80, description: "Molho de tomate, muçarela, tomate, parmesão e manjericão." },
+    {
+      name: "Calabria & Crema",
+      price: 90,
+      description: "Molho de tomate, calabresa especial, Catupiry Original e picles de cebola roxa.",
+    },
+    { name: "Castelões", price: 90, description: "Muçarela, molho de tomate, calabresa especial e picles de cebola roxa." },
+    { name: "Pepperoni", price: 80, description: "Molho de tomate, muçarela e pepperoni." },
+  ],
+};
+
+const sweet: MenuGroup = {
+  id: "doces",
+  title: "Pizzas doces",
+  items: [
+    { name: "Pizza Nutella", price: 75, description: "Massa de longa fermentação, cobertura de Nutella." },
+    { name: "Pizza Chocolate Branco", price: 75, description: "Massa de longa fermentação, cobertura de Galak." },
+  ],
+  extra: { name: "Adicional de Negresco", price: 10 },
+};
+
+const desserts: MenuGroup = {
+  id: "sobremesas",
+  title: "Sobremesa",
+  items: [{ name: "Pudim", description: "Da @purapudim." }],
+};
+
+const drinks: MenuGroup = {
+  id: "bebidas",
+  title: "Bebidas",
+  items: [
+    { name: "Refrigerante em lata", price: 8 },
+    { name: "Água mineral", price: 6 },
+    { name: "Sucos", price: 8 },
+    { name: "Cervejas long neck", price: 13 },
+    { name: "Refrigerante 2 litros", price: 16 },
+  ],
+};
+
+export const menu = {
+  title: "Cardápio",
+  lead: "Fatia, combo ou pizza inteira. Escolhe aqui e manda o pedido no WhatsApp.",
+  button: "Pedir no WhatsApp",
+  // No desktop o cardápio vira duas colunas; no celular segue esta ordem.
+  columns: [
+    [slices, combos, sweet, desserts],
+    [savory, drinks],
+  ],
+  order: [slices, combos, savory, sweet, desserts, drinks],
+};
+
+// O preço dos cartões de destaque vem do cardápio: mudou lá, muda aqui.
+function priceOf(group: MenuGroup, name: string): string {
+  const item = group.items.find((i) => i.name === name);
+  if (item?.price === undefined) throw new Error(`"${name}" não tem preço em ${group.title}`);
+  return brl(item.price);
+}
+
 export type Flavor = { name: string; description: string; price?: string; message: string };
 
 const flavorItems: Flavor[] = [
   {
     name: "Pepperoni",
-    description: "Molho de tomate, mussarela e pepperoni cobrindo a fatia de ponta a ponta.",
+    description: "Molho de tomate, muçarela e pepperoni cobrindo a fatia de ponta a ponta.",
+    price: `${priceOf(slices, "Pepperoni")} a fatia ou ${priceOf(savory, "Pepperoni")} a inteira`,
     message: "Oi, Pattaro's! Quero pedir pizza de pepperoni.",
   },
   {
-    name: "Margherita",
-    description:
-      "Molho de tomate, mussarela, folhas de manjericão e colheradas de queijo cremoso. Parmesão ralado por cima.",
-    message: "Oi, Pattaro's! Quero pedir pizza margherita.",
+    name: "Marguerita",
+    description: "Molho de tomate, muçarela, parmesão, manjericão e azeite.",
+    price: `${priceOf(slices, "Marguerita")} a fatia`,
+    message: "Oi, Pattaro's! Quero pedir uma fatia de marguerita.",
   },
   {
     name: "E o que tem hoje?",

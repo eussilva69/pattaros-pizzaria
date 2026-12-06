@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Gallery } from "@/components/gallery";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
+import { Menu } from "@/components/menu";
 import { Process } from "@/components/process";
 import { Visit } from "@/components/visit";
 
@@ -23,6 +24,7 @@ export default function Home() {
         <div aria-hidden="true" className="checker" />
         <About />
         <Flavors />
+        <Menu />
         <div aria-hidden="true" className="checker" />
         <Process />
         <Gallery />
